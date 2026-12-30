@@ -1,0 +1,200 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>BlogSphere | Share Your Stories</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap"
+          rel="stylesheet">
+</head>
+
+<body>
+
+<header class="navbar">
+    <a href="/" class="logo">Blog<span>Sphere.</span></a>
+
+    <nav>
+        <a href="#home">Home</a>
+        <a href="#explore">Explore</a>
+        <a href="#about">About</a>
+    </nav>
+
+    
+    <div class="nav-actions">
+
+    {% if session.get('user_id') %}
+
+        <a href="{{ url_for('dashboard') }}" class="login-btn">
+            Dashboard
+        </a>
+
+        <a href="{{ url_for('logout') }}" class="signup-btn">
+            Logout
+        </a>
+
+    {% else %}
+
+        <a href="{{ url_for('login') }}" class="login-btn">
+            Login
+        </a>
+
+        <a href="{{ url_for('register') }}" class="signup-btn">
+            Get Started
+        </a>
+
+    {% endif %}
+
+</div>
+
+    <button class="menu-toggle" id="menuToggle"
+            aria-label="Toggle navigation">☰</button>
+</header>
+
+
+<main>
+
+<section class="hero" id="home">
+
+    <div class="hero-content">
+
+        <span class="eyebrow">WELCOME TO BLOGSPHERE</span>
+
+        <h1>Ideas Worth <span>Sharing.</span></h1>
+
+        <p>
+            Discover inspiring stories, explore new perspectives,
+            and share your thoughts with a community of writers.
+        </p>
+
+        <div class="hero-actions">
+            <a href="#explore" class="primary-btn">Explore Blogs ↗</a>
+            <a href="#about" class="secondary-btn">Learn More</a>
+        </div>
+
+        <div class="hero-stats">
+            <div>
+                <h3>Stories</h3>
+                <p>Fresh perspectives</p>
+            </div>
+            <div>
+                <h3>Community</h3>
+                <p>Ideas that connect</p>
+            </div>
+            <div>
+                <h3>Creativity</h3>
+                <p>Your voice matters</p>
+            </div>
+        </div>
+
+    </div>
+
+    <div class="hero-visual">
+        <div class="visual-card">
+            <span class="visual-label">THE DAILY EDITION</span>
+            <div class="visual-line"></div>
+            <h2>Every story begins with an idea.</h2>
+            <p>Write it. Share it. Inspire someone.</p>
+            <span class="visual-number">01 — 26</span>
+        </div>
+    </div>
+
+</section>
+
+
+<section class="explore-section" id="explore">
+
+    <div class="section-heading">
+        <div>
+            <span class="eyebrow">THE BLOG COLLECTION</span>
+            <h2>Latest Stories</h2>
+            <p>Ideas, experiences and inspiration from our community.</p>
+        </div>
+
+        <a href="#" class="view-all">View All ↗</a>
+    </div>
+
+
+    <div class="blog-grid">
+
+        {% if posts %}
+
+            {% for post in posts %}
+
+            <article class="blog-card">
+
+                <div class="card-category">
+                    {{ post.category }}
+                </div>
+
+                <div class="card-content">
+
+                    <h3>{{ post.title }}</h3>
+
+                    <p>
+                        {{ post.content[:150] }}
+                        {% if post.content|length > 150 %}...{% endif %}
+                    </p>
+
+                    <div class="card-footer">
+                        <span>By {{ post.username }}</span>
+                        <span>Read Article ↗</span>
+                    </div>
+
+                </div>
+
+            </article>
+
+            {% endfor %}
+
+        {% else %}
+
+            <div class="empty-state">
+                <div class="empty-icon">✦</div>
+                <h3>No stories published yet</h3>
+                <p>Be the first to share an interesting story!</p>
+            </div>
+
+        {% endif %}
+
+    </div>
+
+</section>
+
+
+<section class="about-section" id="about">
+
+    <span class="eyebrow">OUR PURPOSE</span>
+
+    <h2>A space for every <span>voice.</span></h2>
+
+    <p>
+        BlogSphere is a place where creativity meets community.
+        Share knowledge, express ideas and connect through stories
+        that make a difference.
+    </p>
+
+</section>
+
+</main>
+
+
+<footer>
+    <a href="/" class="logo">Blog<span>Sphere.</span></a>
+    <p>© 2026 BlogSphere. All rights reserved.</p>
+    <p>Built for storytellers.</p>
+</footer>
+
+
+<script src="{{ url_for('static', filename='js/script.js') }}"></script>
+
+</body>
+</html>
