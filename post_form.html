@@ -1,0 +1,120 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>
+        {% if post %}Edit Post{% else %}Create Post{% endif %}
+        | BlogSphere
+    </title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body class="auth-body">
+
+    <div class="auth-container">
+
+        <a href="/" class="logo auth-logo">
+            Blog<span>Sphere.</span>
+        </a>
+
+        <div class="auth-card post-form-card">
+
+            <span class="eyebrow">YOUR CREATIVE SPACE</span>
+
+            <h1>
+                {% if post %}
+                    Edit Your Story
+                {% else %}
+                    Write a Story
+                {% endif %}
+            </h1>
+
+            <p class="auth-subtitle">
+                Share your ideas and experiences with the community.
+            </p>
+
+            {% with messages = get_flashed_messages(with_categories=true) %}
+                {% for category, message in messages %}
+                    <div class="alert {{ category }}">
+                        {{ message }}
+                    </div>
+                {% endfor %}
+            {% endwith %}
+
+            <form method="POST">
+
+                <label>Blog Title</label>
+
+                <input
+                    type="text"
+                    name="title"
+                    maxlength="200"
+                    placeholder="Enter an interesting title"
+                    value="{{ post.title if post else '' }}"
+                    required
+                >
+
+                <label>Category</label>
+
+                <select name="category" class="post-select">
+
+                    {% for category in [
+                        'Technology',
+                        'Education',
+                        'Lifestyle',
+                        'Travel',
+                        'Programming',
+                        'Business',
+                        'General'
+                    ] %}
+
+                        <option value="{{ category }}"
+                            {% if post and post.category == category %}
+                                selected
+                            {% elif not post and category == 'General' %}
+                                selected
+                            {% endif %}
+                        >
+                            {{ category }}
+                        </option>
+
+                    {% endfor %}
+
+                </select>
+
+                <label>Blog Content</label>
+
+                <textarea
+                    name="content"
+                    rows="12"
+                    placeholder="Start writing your story here..."
+                    required
+                >{{ post.content if post else '' }}</textarea>
+
+                <button type="submit" class="auth-submit">
+
+                    {% if post %}
+                        Update Blog Post →
+                    {% else %}
+                        Publish Blog Post →
+                    {% endif %}
+
+                </button>
+
+            </form>
+
+        </div>
+
+        <a href="{{ url_for('dashboard') }}" class="back-home">
+            ← Back to Dashboard
+        </a>
+
+    </div>
+
+</body>
+</html>
